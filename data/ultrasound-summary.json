@@ -1,0 +1,214 @@
+{
+  "dataset": "RESECT",
+  "dataset_doi": "10.11582/2017.00004",
+  "dataset_url": "https://archive.sigma2.no/dataset/5D6BFC33-F58D-4F56-88E8-C40AF269D6F2",
+  "license": "CC BY 4.0",
+  "method": "Proper rigid 3D least-squares fit from MRI-US homologous landmarks; no image-driven optimization",
+  "split": "Every third landmark in source order held out; no held-out point used for transform fit",
+  "cases_evaluated": 22,
+  "cohort": {
+    "median_of_case_medians_native_mm": 3.821,
+    "median_of_case_medians_registered_mm": 1.272,
+    "cases_with_lower_heldout_median": 20
+  },
+  "cases": [
+    {
+      "case": 1,
+      "pairs": 15,
+      "fit_count": 10,
+      "heldout_count": 5,
+      "native_mm": 1.763,
+      "registered_mm": 1.323,
+      "improved": true
+    },
+    {
+      "case": 2,
+      "pairs": 15,
+      "fit_count": 10,
+      "heldout_count": 5,
+      "native_mm": 5.049,
+      "registered_mm": 2.161,
+      "improved": true
+    },
+    {
+      "case": 3,
+      "pairs": 15,
+      "fit_count": 10,
+      "heldout_count": 5,
+      "native_mm": 9.485,
+      "registered_mm": 0.835,
+      "improved": true
+    },
+    {
+      "case": 4,
+      "pairs": 15,
+      "fit_count": 10,
+      "heldout_count": 5,
+      "native_mm": 3.128,
+      "registered_mm": 1.427,
+      "improved": true
+    },
+    {
+      "case": 5,
+      "pairs": 15,
+      "fit_count": 10,
+      "heldout_count": 5,
+      "native_mm": 12.27,
+      "registered_mm": 1.115,
+      "improved": true
+    },
+    {
+      "case": 6,
+      "pairs": 15,
+      "fit_count": 10,
+      "heldout_count": 5,
+      "native_mm": 3.612,
+      "registered_mm": 1.186,
+      "improved": true
+    },
+    {
+      "case": 7,
+      "pairs": 15,
+      "fit_count": 10,
+      "heldout_count": 5,
+      "native_mm": 1.444,
+      "registered_mm": 2.27,
+      "improved": false
+    },
+    {
+      "case": 8,
+      "pairs": 15,
+      "fit_count": 10,
+      "heldout_count": 5,
+      "native_mm": 2.857,
+      "registered_mm": 1.573,
+      "improved": true
+    },
+    {
+      "case": 12,
+      "pairs": 16,
+      "fit_count": 10,
+      "heldout_count": 6,
+      "native_mm": 19.746,
+      "registered_mm": 1.399,
+      "improved": true
+    },
+    {
+      "case": 13,
+      "pairs": 15,
+      "fit_count": 10,
+      "heldout_count": 5,
+      "native_mm": 4.029,
+      "registered_mm": 1.264,
+      "improved": true
+    },
+    {
+      "case": 14,
+      "pairs": 15,
+      "fit_count": 10,
+      "heldout_count": 5,
+      "native_mm": 2.878,
+      "registered_mm": 0.554,
+      "improved": true
+    },
+    {
+      "case": 15,
+      "pairs": 15,
+      "fit_count": 10,
+      "heldout_count": 5,
+      "native_mm": 3.379,
+      "registered_mm": 1.807,
+      "improved": true
+    },
+    {
+      "case": 16,
+      "pairs": 15,
+      "fit_count": 10,
+      "heldout_count": 5,
+      "native_mm": 2.986,
+      "registered_mm": 1.112,
+      "improved": true
+    },
+    {
+      "case": 17,
+      "pairs": 16,
+      "fit_count": 10,
+      "heldout_count": 6,
+      "native_mm": 6.404,
+      "registered_mm": 1.341,
+      "improved": true
+    },
+    {
+      "case": 18,
+      "pairs": 16,
+      "fit_count": 10,
+      "heldout_count": 6,
+      "native_mm": 3.374,
+      "registered_mm": 0.803,
+      "improved": true
+    },
+    {
+      "case": 19,
+      "pairs": 16,
+      "fit_count": 10,
+      "heldout_count": 6,
+      "native_mm": 4.092,
+      "registered_mm": 0.912,
+      "improved": true
+    },
+    {
+      "case": 21,
+      "pairs": 16,
+      "fit_count": 10,
+      "heldout_count": 6,
+      "native_mm": 4.057,
+      "registered_mm": 0.892,
+      "improved": true
+    },
+    {
+      "case": 23,
+      "pairs": 15,
+      "fit_count": 10,
+      "heldout_count": 5,
+      "native_mm": 6.554,
+      "registered_mm": 0.939,
+      "improved": true
+    },
+    {
+      "case": 24,
+      "pairs": 16,
+      "fit_count": 10,
+      "heldout_count": 6,
+      "native_mm": 0.891,
+      "registered_mm": 0.931,
+      "improved": false
+    },
+    {
+      "case": 25,
+      "pairs": 15,
+      "fit_count": 10,
+      "heldout_count": 5,
+      "native_mm": 9.182,
+      "registered_mm": 2.217,
+      "improved": true
+    },
+    {
+      "case": 26,
+      "pairs": 16,
+      "fit_count": 10,
+      "heldout_count": 6,
+      "native_mm": 2.711,
+      "registered_mm": 1.279,
+      "improved": true
+    },
+    {
+      "case": 27,
+      "pairs": 16,
+      "fit_count": 10,
+      "heldout_count": 6,
+      "native_mm": 5.662,
+      "registered_mm": 1.372,
+      "improved": true
+    }
+  ]
+}
