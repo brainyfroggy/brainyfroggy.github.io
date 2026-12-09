@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Yujun Chen's MRI–ultrasound registration study: a transparent, landmark-guided analysis of 22 RESECT cases with held-out results and an interactive demo.">
+<meta name="description" content="Rigid MRI–ultrasound registration on 22 RESECT brain surgery cases, fit on expert landmarks and tested on landmarks left out of the fit.">
 <meta name="theme-color" content="#ffffff"><title>MRI–ultrasound registration — Yujun Chen</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b43db'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-weight='700' font-size='32' fill='white'%3EYC%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/styles.b3d46c0b59c6.css">
@@ -15,38 +15,34 @@
 </header>
 <main id="main" class="wrap ultrasound-page">
 <section class="ultrasound-hero" aria-labelledby="project-title">
-  <p class="eyebrow">Selected work / medical imaging</p>
+  <p class="eyebrow">Medical imaging</p>
   <h1 id="project-title">MRI–ultrasound registration</h1>
-  <p class="ultrasound-lead">How much can a simple 3D rigid transform improve the alignment of structural MRI and intraoperative ultrasound? I built an interactive, AI-assisted demo around expert-matched landmarks from the public RESECT dataset and tested the fit on points kept out of training.</p>
-  <div class="ultrasound-actions"><a class="ultrasound-primary" href="https://brain-plane-lab-yujun-2026.yujunchen679377.chatgpt.site/" target="_blank" rel="noopener noreferrer">Explore the interactive study</a><a href="#results">See the results</a></div>
-  <p class="ultrasound-credit">Independent prototype built with Codex assistance and presented to collaborating labs and at seminars. Structural MRI and B-mode ultrasound; no clinical use is claimed.</p>
+  <p class="ultrasound-lead">During brain tumor surgery, the ultrasound taken in the operating room never lines up exactly with the MRI from before surgery. I wanted to know how much of that mismatch a plain rigid transform could fix. I fit one on expert-matched landmarks from the public RESECT dataset and checked it on landmarks I kept out of the fit.</p>
+  <div class="ultrasound-actions"><a class="ultrasound-primary" href="https://brain-plane-lab-yujun-2026.yujunchen679377.chatgpt.site/" target="_blank" rel="noopener noreferrer">Open the interactive demo</a><a href="#results">Jump to results</a></div>
+  <p class="ultrasound-credit">Research prototype with structural MRI and B-mode ultrasound. Not for clinical use.</p>
 </section>
 
 <section class="ultrasound-section" aria-labelledby="question-title">
-  <div class="ultrasound-section-label"><p class="eyebrow">The question</p><h2 id="question-title">From paired scans to a tested transform</h2></div>
-  <div class="ultrasound-section-body"><p>RESECT provides preoperative T1 MRI, pre-resection ultrasound, and corresponding expert landmarks for brain surgery cases. The images have world-coordinate metadata and an existing initial alignment. For each case, the analysis uses two-thirds of the point pairs to fit a rotation and translation from ultrasound into MRI space. Every third pair, selected before fitting, remains unseen until evaluation.</p><p>The resulting distance is a <strong>3D target registration error</strong> on those held-out correspondences. It measures this retrospective landmark task, not probe placement or surgical targeting.</p></div>
+  <div class="ultrasound-section-label"><h2 id="question-title">Data and setup</h2></div>
+  <div class="ultrasound-section-body"><p>RESECT (Xiao et al., 2017) includes a preoperative T1 MRI, a pre-resection ultrasound volume and a set of expert landmark pairs for each case. 22 cases had usable pairs, 338 in total. In each case I set aside every third pair before fitting (118 overall) and used the remaining 220 to estimate a rotation and translation from ultrasound into MRI space.</p><p>The error I report is the 3D target registration error (TRE) on the held-out pairs. It shows how well the matched landmarks agree after the fit. On its own it says little about probe tracking or how accurately a surgeon could reach a target.</p></div>
 </section>
 
 <figure class="ultrasound-image-figure">
   <div class="ultrasound-image-pair">
-    <div><span>Case 05 · as acquired</span><div class="ultrasound-scan" role="img" aria-label="Coronal MRI slice with the as-acquired ultrasound plane shown as an orange overlay"><img src="../media/ultrasound/case-05-mri.png" alt=""><img src="../media/ultrasound/case-05-us-native.png" alt=""></div></div>
-    <div><span>Case 05 · after rigid fit</span><div class="ultrasound-scan" role="img" aria-label="The same coronal MRI slice with ultrasound positioned using the fitted rigid transform"><img src="../media/ultrasound/case-05-mri.png" alt=""><img src="../media/ultrasound/case-05-us-registered.png" alt=""></div></div>
+    <div><span>Case 05, original coordinates</span><div class="ultrasound-scan" role="img" aria-label="Coronal MRI slice with the ultrasound in its original position shown as an orange overlay"><img src="../media/ultrasound/case-05-mri.png" alt=""><img src="../media/ultrasound/case-05-us-native.png" alt=""></div></div>
+    <div><span>Case 05, after the rigid fit</span><div class="ultrasound-scan" role="img" aria-label="The same coronal MRI slice with the ultrasound moved by the fitted rigid transform"><img src="../media/ultrasound/case-05-mri.png" alt=""><img src="../media/ultrasound/case-05-us-registered.png" alt=""></div></div>
   </div>
-  <figcaption>Prepared coronal planes from real RESECT volumes. The orange ultrasound overlay is for visual comparison; the numbers below come from 3D held-out landmarks, not these displayed pixels. RESECT data: Xiao et al. (2017), CC BY 4.0.</figcaption>
+  <figcaption>Coronal slice from Case 05 with the ultrasound in orange. The slices are only for a visual check. All the numbers on this page come from the 3D landmarks. RESECT data: Xiao et al. (2017), CC BY 4.0.</figcaption>
 </figure>
 
 <section class="ultrasound-section ultrasound-results" id="results" aria-labelledby="results-title">
-  <div class="ultrasound-section-label"><p class="eyebrow">Results</p><h2 id="results-title">What the held-out points show</h2></div>
-  <div class="ultrasound-section-body"><p>Across 22 available paired cases, the median of the case-level held-out median errors moved from <strong>3.821 mm</strong> in the supplied coordinates to <strong>1.272 mm</strong> after fitting. Twenty cases improved; Cases 07 and 24 worsened. The median summarizes the cases equally, rather than pooling all points into one estimate.</p></div>
+  <div class="ultrasound-section-label"><h2 id="results-title">Results</h2></div>
+  <div class="ultrasound-section-body"><p>Median held-out error dropped from <strong>3.8 mm</strong> in the original coordinates to <strong>1.3 mm</strong> after the fit. I took the median within each case first and then across cases, so every case counts the same regardless of how many landmarks it has.</p><p>20 of the 22 cases improved. Case 07 got worse (1.4 to 2.3 mm) and Case 24 stayed about the same (0.89 to 0.93 mm). These were the two best-aligned cases to begin with, so there was very little error left for the fit to remove.</p></div>
 </section>
 
-<div class="ultrasound-metrics" aria-label="Study summary"><div><strong>22</strong><span>paired cases</span></div><div><strong>338</strong><span>expert point pairs</span></div><div><strong>20 / 22</strong><span>cases improved</span></div></div>
+<figure class="ultrasound-chart"><img src="../media/ultrasound-case-errors.svg" width="1120" height="770" alt="Held-out median error for each case before and after the rigid fit. 20 of 22 cases improve, Cases 07 and 24 get worse. Exact values are in the table below." loading="lazy"><figcaption>One row per case. Gray is before the fit, blue is after, and red marks the two cases that got worse.</figcaption></figure>
 
-<figure class="ultrasound-chart"><img src="../media/ultrasound-case-errors.svg" width="1120" height="770" alt="Case-by-case chart of held-out median error before and after rigid fitting. Twenty of 22 cases improve; Cases 07 and 24 worsen. The table below gives exact values." loading="lazy"><figcaption>Each row is one case. Gray marks show as-acquired error; blue marks show after-fit error, and red marks flag the two cases that worsened. Lower values indicate closer agreement of expert-matched 3D points.</figcaption></figure>
-
-<div class="ultrasound-summary-table"><h3>Results at a glance</h3><div class="ultrasound-table-wrap"><table><caption>Retrospective landmark validation summary</caption><tbody><tr><th scope="row">Expert-matched point pairs</th><td>338</td></tr><tr><th scope="row">Fit / held-out pairs</th><td>220 / 118</td></tr><tr><th scope="row">Median of case medians, as acquired</th><td>3.821 mm</td></tr><tr><th scope="row">Median of case medians, after fit</th><td>1.272 mm</td></tr><tr><th scope="row">Cases with lower held-out median error</th><td>20 / 22</td></tr></tbody></table></div></div>
-
-<details class="ultrasound-case-table"><summary>View all 22 case results</summary><div class="ultrasound-table-wrap"><table><caption>Case-level median 3D target registration error on held-out landmarks, in millimetres. Change is after fit minus as acquired.</caption><thead><tr><th scope="col">Case</th><th scope="col">Held-out points</th><th scope="col">As acquired</th><th scope="col">After fit</th><th scope="col">Change</th></tr></thead><tbody>
+<details class="ultrasound-case-table"><summary>All 22 cases</summary><div class="ultrasound-table-wrap"><table><caption>Median 3D target registration error on held-out landmarks for each case, in mm. Change = after fit minus original.</caption><thead><tr><th scope="col">Case</th><th scope="col">Held-out points</th><th scope="col">Original</th><th scope="col">After fit</th><th scope="col">Change</th></tr></thead><tbody>
 <!-- CASE_ROWS_START -->
 <tr><th scope="row">01</th><td>5</td><td>1.763</td><td>1.323</td><td class="improved">-0.440</td></tr>
 <tr><th scope="row">02</th><td>5</td><td>5.049</td><td>2.161</td><td class="improved">-2.888</td></tr>
@@ -74,18 +70,13 @@
 </tbody></table></div></details>
 
 <section class="ultrasound-section" aria-labelledby="approach-title">
-  <div class="ultrasound-section-label"><p class="eyebrow">Approach</p><h2 id="approach-title">A small method with an explicit test</h2></div>
-  <div class="ultrasound-section-body"><ol class="ultrasound-steps"><li><strong>Read the matched anatomy.</strong> The RESECT tag files pair MRI and ultrasound landmarks in millimetre world coordinates.</li><li><strong>Fit only the training points.</strong> A proper 3D rotation and translation is estimated with the Kabsch least-squares method; no scaling or deformable warp is used.</li><li><strong>Measure unseen correspondences.</strong> Euclidean distances are computed on the reserved points before and after fitting for every available case, including failures.</li></ol></div>
-</section>
-
-<section class="ultrasound-section" aria-labelledby="background-title">
-  <div class="ultrasound-section-label"><p class="eyebrow">Relevant background</p><h2 id="background-title">Where this fits in my work</h2></div>
-  <div class="ultrasound-section-body"><p>My Ph.D. work in biomedical engineering combines MRI acquisition and preprocessing, coordinate-aware neuroimaging analysis, and held-out evaluation of computational models. I have organized imaging data in BIDS, built quality-controlled fMRI pipelines, and tested how preprocessing and modeling choices change results. This project applies that quantitative imaging perspective to structural MRI and ultrasound; it is separate from my fMRI studies.</p><p>I presented the interactive demo to collaborating labs and at seminars. It lets visitors browse real prepared slices, compare the original and fitted alignment, and add a clearly labeled synthetic in-plane shift. The displayed measurements remain tied to the landmark analysis.</p></div>
+  <div class="ultrasound-section-label"><h2 id="approach-title">Method</h2></div>
+  <div class="ultrasound-section-body"><p>The landmark pairs come from the RESECT tag files, in millimetre world coordinates. Using only the training pairs, I estimated the rigid transform with the Kabsch algorithm, which finds the least-squares rotation and translation. There is no scaling and no deformable step. I then measured Euclidean distances between the held-out pairs before and after applying the transform, for every case.</p><p>The interactive demo lets you step through slices from each case, switch between the original and fitted alignment, and add a synthetic in-plane shift to see how the overlay changes. The shift is only for exploring and does not feed into any of the reported numbers. I have shown the demo to collaborating labs and in seminars.</p></div>
 </section>
 
 <section class="ultrasound-section ultrasound-limits" aria-labelledby="limits-title">
-  <div class="ultrasound-section-label"><p class="eyebrow">Interpretation</p><h2 id="limits-title">What this result establishes</h2></div>
-  <div class="ultrasound-section-body"><p>This is a retrospective test of <strong>landmark-guided rigid registration</strong>. It needs expert correspondences, uses only five or six held-out points per case, and does not address deformation, independent imaging sessions, automatic anatomy detection, or clinical targeting. The as-acquired values reflect the source scans’ existing spatial metadata. The two worsened cases are part of the result.</p><div class="ultrasound-source-links"><a href="https://brain-plane-lab-yujun-2026.yujunchen679377.chatgpt.site/" target="_blank" rel="noopener noreferrer">Interactive Brain Plane Lab</a><a href="https://brain-plane-lab-yujun-2026.yujunchen679377.chatgpt.site/reproduce.zip" target="_blank" rel="noopener noreferrer">Analysis package</a><a href="https://doi.org/10.11582/2017.00004" target="_blank" rel="noopener noreferrer">RESECT dataset DOI</a></div></div>
+  <div class="ultrasound-section-label"><h2 id="limits-title">Limitations</h2></div>
+  <div class="ultrasound-section-body"><p>This only tests rigid registration driven by landmarks. It needs expert-placed landmarks, each case has just 5 or 6 held-out points, and a rigid transform cannot model brain shift. I have not tried automatic landmark detection, separate imaging sessions or anything clinical. The original errors also depend on how well each scan's spatial metadata already lined up, and that varies a lot (0.9 to 19.7 mm across cases).</p><div class="ultrasound-source-links"><a href="https://brain-plane-lab-yujun-2026.yujunchen679377.chatgpt.site/" target="_blank" rel="noopener noreferrer">Interactive demo</a><a href="https://brain-plane-lab-yujun-2026.yujunchen679377.chatgpt.site/reproduce.zip" target="_blank" rel="noopener noreferrer">Analysis code and data (zip)</a><a href="https://doi.org/10.11582/2017.00004" target="_blank" rel="noopener noreferrer">RESECT dataset</a></div></div>
 </section>
 <p class="ultrasound-back"><a href="../">Back to selected work</a></p>
 </main>
