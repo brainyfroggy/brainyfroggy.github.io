@@ -147,3 +147,6 @@ canvas{display:block;width:100%;height:auto}
   .cl-lead{font-size:18px}
   .cl-score strong{font-size:17px}
 }
+
+.cl-prose{margin-top:24px;max-width:780px}.cl-prose p{color:#3d424c;line-height:1.6}.cl-prose p+p{margin-top:14px}.cl-prose-narrow p{font-size:15px}
+.cl-table-wrap{overflow-x:auto;margin-top:26px;max-width:780px}.cl-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.cl-table th,.cl-table td{text-align:left;border-bottom:1px solid var(--line);padding:10px 12px;font-size:15px}.cl-table thead th{background:var(--soft);font-size:14px;font-weight:600;color:#515966}.cl-table td:last-child{white-space:nowrap;font-weight:600}

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Yujun Chen's closed-loop brain–computer interface for emotion regulation: an interactive demo in which a controller reads synthetic EEG and chooses AI-generated images to steer a simulated person's valence and arousal along a target path.">
+<meta name="description" content="A closed-loop brain–computer interface that picks the next image from decoded EEG to move a simulated person's mood along a target path. Runs live in the browser.">
 <meta name="theme-color" content="#ffffff"><title>Closed-loop BCI — Yujun Chen</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b43db'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-weight='700' font-size='32' fill='white'%3EYC%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/styles.b3d46c0b59c6.css">
@@ -17,25 +17,25 @@
 <main id="main" class="wrap cl-page">
 
 <section class="cl-hero" aria-labelledby="page-title">
-  <p class="eyebrow">Selected work / brain–computer interfaces</p>
-  <h1 id="page-title">A closed-loop BCI that regulates emotion with images</h1>
-  <p class="cl-lead">The system tries to move a person's emotional state along a chosen path, for example from an unpleasant mood to a pleasant one. It picks an emotional target for the next picture, has an AI image model create the picture, reads the person's EEG response, and uses that reading to choose the picture after it.</p>
-  <div class="cl-actions"><a class="cl-primary" href="#demo">Try the live demo</a><a href="#modules">How each module works</a></div>
-  <p class="cl-note"><strong>Everything shown here is simulated.</strong> The person and their EEG are computer models; no one is being recorded. The EEG decoders were trained on real EEG from 228 people viewing emotional pictures. The loop runs live in your browser; the images and the synthetic EEG were rendered in advance on a GPU cluster.</p>
+  <p class="eyebrow">Brain–computer interfaces</p>
+  <h1 id="page-title">Closed-loop BCI for emotion regulation</h1>
+  <p class="cl-lead">The idea is to shift someone's mood along a planned path, say from unpleasant to pleasant, by choosing what picture they see next. At each step the system decides what emotion the next image should carry, generates that image, reads the EEG response and uses the reading to choose the image after it.</p>
+  <div class="cl-actions"><a class="cl-primary" href="#demo">Try the demo</a><a href="#modules">How it works</a></div>
+  <p class="cl-note"><strong>Everything on this page is simulated.</strong> The person and their EEG are computer models and nobody is being recorded. The decoders were trained on real EEG from 228 people looking at emotional pictures. The loop runs in your browser, but the images and the synthetic EEG were rendered ahead of time on a GPU cluster.</p>
 </section>
 
 <section class="cl-section" aria-labelledby="goal-title">
-  <div class="cl-section-label"><p class="eyebrow">01 / The goal</p><h2 id="goal-title">What is regulated, and how</h2></div>
-  <div class="cl-goal-grid">
-    <article><span class="cl-step">What</span><h3>Felt emotion on two axes</h3><p><strong>Valence</strong> (unpleasant to pleasant) and <strong>arousal</strong> (calm to excited), each from −1 to 1. A session has a <strong>target path</strong> through this plane, such as from unpleasant (−0.3) to pleasant (+0.5) over 40 steps, and the aim is to keep the person's state close to it.</p></article>
-    <article><span class="cl-step">Lever</span><h3>The next image</h3><p>The only thing the system controls is what the person sees. The controller asks for an image with a given valence and arousal; a prompt writer turns that request into text and FLUX.1-schnell generates the picture. The generated images vary widely in valence but hardly in arousal, so the demo's goals mainly move valence.</p></article>
-    <article><span class="cl-step">Sensor</span><h3>EEG read as valence and arousal</h3><p>About a second of EEG after each image is decoded into a valence and arousal reading. Before the session, 24 of the person's own ratings calibrate the decoder to them.</p></article>
-    <article><span class="cl-step">Why a loop</span><h3>People don't match the norms</h3><p>Without feedback (open loop), the system shows pictures whose normative emotion matches the target, which fails for anyone who reacts differently. Closing the loop lets it notice and correct for that person.</p></article>
+  <div class="cl-section-label"><h2 id="goal-title">Setup</h2></div>
+  <div class="cl-prose">
+    <p>Emotion is tracked on two axes, <strong>valence</strong> (unpleasant to pleasant) and <strong>arousal</strong> (calm to excited), each running from −1 to 1. A session has a <strong>target path</strong> through that plane, for example from −0.3 to +0.5 valence over 40 steps, and the job is to keep the person's state close to it.</p>
+    <p>The only thing the system controls is what the person sees. The controller asks for an image with a given valence and arousal, a prompt writer turns that into text, and FLUX.1-schnell generates the picture. In practice the generated images vary a lot in valence but hardly at all in arousal, so the goals in the demo mostly move valence.</p>
+    <p>About a second of EEG after each image is decoded into a valence and arousal reading. Before the session, 24 of the person's own ratings are used to calibrate the decoder to them.</p>
+    <p>Why bother with a loop? Without feedback (open loop), the best you can do is show pictures whose normative ratings match the target. That breaks down for anyone who reacts differently from the norms. With feedback the system can notice that and adjust for the individual.</p>
   </div>
 </section>
 
 <section class="cl-section cl-demo-section" id="demo" aria-labelledby="demo-title">
-  <div class="cl-section-label"><p class="eyebrow">02 / Live demo</p><h2 id="demo-title">Run the loop</h2><p class="cl-section-intro">Pick a goal, a simulated person, a decoder and a controller, then press <strong>Run</strong> or go one <strong>Step</strong> at a time. Click any module in the diagram to see and change its parameters. To choose an image yourself, open the image bank.</p></div>
+  <div class="cl-section-label"><h2 id="demo-title">Demo</h2><p class="cl-section-intro">Pick a goal, a simulated person, a decoder and a controller, then press <strong>Run</strong> or go one <strong>Step</strong> at a time. Click any module in the diagram to see and change its parameters. You can also pick images yourself from the image bank.</p></div>
 
   <div id="cl-status" class="cl-status" role="status" aria-live="polite">Loading images and EEG…</div>
 
@@ -56,7 +56,7 @@
 
   <figure class="cl-pipeline" aria-labelledby="pipeline-caption">
     <ol id="pipeline" class="cl-pipe"></ol>
-    <figcaption id="pipeline-caption"><span class="chip live">Live in browser</span><span class="chip pre">Rendered in advance</span><span class="chip py">Available in the Python package</span><span class="chip plan">Planned</span><span>Every module is a plug-in slot; the chips inside each one list what can be plugged in.</span></figcaption>
+    <figcaption id="pipeline-caption"><span class="chip live">Live in browser</span><span class="chip pre">Rendered in advance</span><span class="chip py">Available in the Python package</span><span class="chip plan">Planned</span><span>Each module is a plug-in slot. The tags inside show what can go in it.</span></figcaption>
   </figure>
 
   <div id="module-panel" class="cl-module-panel" hidden></div>
@@ -83,7 +83,7 @@
     <section class="cl-card cl-plane-card" aria-labelledby="plane-title">
       <header><h3 id="plane-title">Valence–arousal plane</h3><span id="plane-legend" class="cl-legend"><i class="lg-target"></i>Target <i class="lg-true"></i>True state <i class="lg-read"></i>Reading <i class="lg-open"></i>Open loop</span></header>
       <canvas id="plane-canvas" width="520" height="520" role="img" aria-label="Valence–arousal plane showing the target path, the simulated person's true state, the controller's reading and an open-loop comparison run"></canvas>
-      <p class="cl-eeg-key">Zoomed to the region the images reach; the full plane runs from −1 to 1. The true state is visible only because this is a simulation; the controller never sees it.</p>
+      <p class="cl-eeg-key">Zoomed in on the region the images can reach (the full plane goes from −1 to 1). You can see the true state only because this is a simulation. The controller never sees it.</p>
     </section>
     <section class="cl-card cl-error-card" aria-labelledby="err-title">
       <header><h3 id="err-title">Distance from target</h3><span class="cl-mono">lower is better</span></header>
@@ -99,33 +99,39 @@
 
 <dialog id="bank" class="cl-bank" aria-labelledby="bank-title">
   <header><h3 id="bank-title">Image bank</h3><button type="button" id="bank-close" aria-label="Close the image bank">Close</button></header>
-  <p>Every prompt the prompt writer can produce, rendered with FLUX.1-schnell (three seeds each), labelled with the valence and arousal the scorer gives it. Click an image to show it to the simulated person as the next step; the controller then reacts to the response.</p>
+  <p>Every prompt the prompt writer can produce, rendered with FLUX.1-schnell (three seeds each) and labelled with the valence and arousal the scorer gives it. Click an image to show it to the simulated person as the next step. The controller then reacts to the response.</p>
   <div id="bank-grid"></div>
 </dialog>
 
 <section class="cl-section" id="modules" aria-labelledby="modules-title">
-  <div class="cl-section-label"><p class="eyebrow">03 / Modules</p><h2 id="modules-title">What each part does</h2><p class="cl-section-intro">The loop is built from interchangeable plug-ins that share one interface per slot, so an encoder, decoder, controller or generator can be swapped without touching the rest. The demo's defaults match the benchmark runs.</p></div>
+  <div class="cl-section-label"><h2 id="modules-title">Modules</h2><p class="cl-section-intro">Each part of the loop is a plug-in with a shared interface, so the encoder, decoder, controller or generator can be swapped without changing anything else. The demo defaults match the benchmark runs below.</p></div>
   <div id="module-docs" class="cl-docs"></div>
 </section>
 
 <section class="cl-section" aria-labelledby="results-title">
-  <div class="cl-section-label"><p class="eyebrow">04 / Results so far</p><h2 id="results-title">What the benchmarks show</h2><p class="cl-section-intro">Averages over 24 simulated people, 40 steps each, three images per step; the error is the distance between the person's true state and the target. These benchmarks chose among the 900 rated photographs of the OASIS set rather than generating images, which covers more of the plane than the generator does today.</p></div>
-  <div class="cl-results">
-    <article><strong>−11 to −17%</strong><p>Error vs open loop for EEG feedback once the decoder is calibrated with 24 ratings. Without calibration, no decoder beat open loop.</p></article>
-    <article><strong>−39%</strong><p>A per-person model-predictive controller with EEG recalibrated every 5 steps, the best combination tested.</p></article>
-    <article><strong>−29%</strong><p>Asking the person every 2 steps (20 questions) instead of reading EEG. Careful, frequent ratings still beat EEG; EEG helps when ratings are rare or noisy.</p></article>
-    <article><strong>+14%</strong><p>Sham feedback (another person's EEG) is worse than open loop, so the gain comes from the person's own signal.</p></article>
+  <div class="cl-section-label"><h2 id="results-title">Results so far</h2><p class="cl-section-intro">Averages over 24 simulated people, 40 steps each, with three images per step. Error is the distance between the person's true state and the target, compared with open loop for the same person. For these runs the system chose from the 900 rated photographs in OASIS instead of generating images, because the photos cover more of the valence–arousal plane than the generator currently does.</p></div>
+  <div class="cl-table-wrap"><table class="cl-table">
+    <thead><tr><th scope="col">Condition</th><th scope="col">Error vs open loop</th></tr></thead>
+    <tbody>
+      <tr><td>EEG feedback, decoder calibrated with 24 ratings</td><td>−11 to −17%</td></tr>
+      <tr><td>Per-person MPC, EEG recalibrated every 5 steps (best tested)</td><td>−39%</td></tr>
+      <tr><td>Asking for a rating every 2 steps instead of using EEG (20 questions)</td><td>−29%</td></tr>
+      <tr><td>Sham feedback (another person's EEG)</td><td>+14%</td></tr>
+    </tbody>
+  </table></div>
+  <div class="cl-prose cl-prose-narrow">
+    <p>Without calibration, none of the decoders beat open loop. Frequent ratings still do better than EEG, so EEG is most useful when you can't ask often or the ratings are noisy. Sham feedback made things worse than no feedback, which suggests the gain really does come from the person's own signal.</p>
+    <p>Single-trial emotion decoding from real EEG is weak (trial-level r ≈ 0.1–0.15). The loop gets by because calibration and averaging over several images recover enough signal. With template prompts, FLUX.1-schnell follows the requested valence closely (r = 0.93 against the scorer) but barely follows arousal (r = 0.08), so I still need a way to generate images that control arousal. All of this is simulation. I haven't tested it on people yet.</p>
   </div>
-  <p class="cl-caveat">Single-trial decoding of emotion from real EEG is weak (trial-level r ≈ 0.1–0.15). The loop works because calibration and averaging over images recover a usable signal, not because any decoder reads emotion well. With template prompts, FLUX.1-schnell follows the requested valence closely (r = 0.93 with the scorer) but not arousal (r = 0.08), so generating images that set arousal is open work. These are simulation results; no human has been tested yet.</p>
 </section>
 
 <section class="cl-section" aria-labelledby="credits-title">
-  <div class="cl-section-label"><p class="eyebrow">05 / Sources</p><h2 id="credits-title">Models and data</h2></div>
+  <div class="cl-section-label"><h2 id="credits-title">Models and data</h2></div>
   <ul class="cl-credits">
-    <li><strong>Encoder:</strong> Concept2Brain (Santos-Mayo et al., bioRxiv 2025), an image-to-EEG model trained on 129-channel EEG to affective pictures. Only its outputs are published here, not its weights.</li>
+    <li><strong>Encoder:</strong> Concept2Brain (Santos-Mayo et al., bioRxiv 2025), an image-to-EEG model trained on 129-channel EEG to affective pictures. Its weights are private, so only its outputs are published here.</li>
     <li><strong>Decoders:</strong> trained on the Tilburg IAPS EEG dataset (29,015 trials, 228 people). EEGNet: Lawhern et al., J Neural Eng 2018.</li>
     <li><strong>Generator:</strong> FLUX.1-schnell, Black Forest Labs (Apache 2.0). <strong>Scorer:</strong> OpenCLIP ViT-H/14 with a linear probe fitted to OASIS valence and arousal norms (Kurdi et al., 2017).</li>
-    <li><strong>Code:</strong> the <code>affloop</code> Python package (plug-in registry, fast simulation, Lab Streaming Layer real-time rig). This page re-implements its person model, decoders and controllers in JavaScript and was checked against the Python outputs.</li>
+    <li><strong>Code:</strong> the <code>affloop</code> Python package (plug-in registry, fast simulation mode and a real-time rig over Lab Streaming Layer). This page reimplements its person model, decoders and controllers in JavaScript, and I checked the results against the Python outputs.</li>
   </ul>
 </section>
 </main>
